@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Send Money to Korea &amp; Thailand from the Philippines | Hanul Services</title>
+<meta name="description" content="Send PHP to South Korean and Thai bank accounts with Hanul Services. See the live rate, lock it when you submit, and pay by GCash, MariBank, Vybe, Wise or Remitly.">
+<link rel="canonical" href="https://transfer.hanulservices.com/">
+<meta property="og:type" content="website"><meta property="og:title" content="Send Money to Korea &amp; Thailand | Hanul Services"><meta property="og:description" content="Live rates, locked when you submit. Bank transfers to Korea (KRBT, Rush) and Thailand (THBT).">
+<meta property="og:url" content="https://transfer.hanulservices.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#27a9e1;--blue:#1d75bd;--bg:#f1f2f2;--text:#1c1c1c;--body:#231f20;--muted:#58595b;--line:#c7eafb;--pale:#eaf6fd;--warn:#fffbeb;--warn-b:#fcd34d;--ok:#ecfdf5;--ok-b:#6ee7b7;--err:#dc2626}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--body);font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%}
+header{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--primary);position:relative;z-index:5}
+header .t{flex:1;min-width:0;max-width:1000px;margin:0 auto}
+header .t b{display:block;font-size:clamp(14px,4vw,18px);font-weight:700;line-height:1.15;color:#fff}
+.pill{font-size:12px;font-weight:500;padding:4px 10px;border-radius:99px;background:#fff;color:var(--blue);white-space:nowrap}
+.pill.hide{display:none}.pill.red{background:#fee2e2;color:#b91c1c}
+.dot.e-ok{animation:pulse 1.8s ease-in-out infinite}
+.dot.e-warn{animation:blink .9s steps(2,start) infinite}
+.dot.e-sleep{animation:snooze 3s ease-in-out infinite}
+.dot.e-break{animation:bob 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.12}}
+@keyframes snooze{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-10deg)}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none!important}}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 14px 130px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.sec,.quote{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(29,117,189,.06)}
+.sec h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:clamp(17px,4.4vw,19px);font-weight:600;color:var(--text);line-height:1.25}
+.n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--primary);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center}
+#stage2{display:grid;gap:16px}#stage2[hidden]{display:none}
+.hide{display:none!important}
+@media(min-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr) 340px;gap:18px 22px}
+  .layout>.sec,.layout>#stage2,.layout>.submitrow{grid-column:1}
+  .layout>.quote{grid-column:2;grid-row:1 / span 4;align-self:start;position:sticky;top:56px}
+}
+.f{margin-bottom:14px}.f:last-child{margin-bottom:0}
+.f>label,.lbl2{display:block;font-size:14px;font-weight:500;margin-bottom:6px;color:var(--text)}
+.f small,.hint{color:var(--muted);font-size:13px}
+input[type=text],input[type=email],select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--text);outline:0}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(39,169,225,.2)}
+.f.bad input,.f.bad select,.f.bad textarea,.f.bad .opts,.f.bad .drop{border-color:var(--err)}
+.err{color:var(--err);font-size:13px;margin-top:5px}.err:empty{display:none}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:var(--text);transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt .rd{flex:none;width:18px;height:18px;border:2px solid #9ec9e6;border-radius:50%;margin-top:3px;position:relative}
+.opt b{display:block;font-weight:600;line-height:1.3}.opt small{display:block;color:var(--muted);font-size:13px;margin-top:1px}
+.opt.sel{border-color:var(--blue);background:var(--pale)}
+.opt.sel .rd{border-color:var(--blue)}.opt.sel .rd::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--blue)}
+.opt:disabled{opacity:.5;cursor:not-allowed}
+.opts.two{grid-template-columns:1fr 1fr}@media(max-width:520px){.opts.two{grid-template-columns:1fr}}
+.btn{border:0;border-radius:12px;padding:13px 20px;font:inherit;font-weight:600;cursor:pointer;transition:.15s}
+.btn.p{background:var(--primary);color:#fff}.btn.p:hover:not(:disabled){background:var(--blue)}
+.btn.o{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}.btn.o:hover{background:var(--pale)}
+.btn.sm{padding:7px 14px;font-size:13.5px}.btn.full{width:100%}
+.btn:disabled{background:#93d4f0;cursor:not-allowed}
+.note{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px;line-height:1.45;background:var(--pale)}
+.note.warn{background:var(--warn);border-color:var(--warn-b)}.note.ok{background:var(--ok);border-color:var(--ok-b)}
+.note p{margin:0 0 8px}.note p:last-child{margin:0}
+a{color:var(--blue)}
+details{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14px;background:#fff}
+details summary{cursor:pointer;font-weight:500;color:var(--blue)}details .in{margin-top:8px;color:#374151}details .in p{margin:0 0 8px}
+.f>label.chk,.chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer}.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--primary)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}
+.chip{border:1.5px solid var(--blue);color:var(--blue);background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer}.chip:hover,.chip.sel{background:var(--blue);color:#fff}
+.chip:disabled{border-color:var(--line);color:#9ca3af;cursor:not-allowed;background:#f9fafb}
+.drop{display:block;border:2px dashed #9ec9e6;border-radius:14px;padding:16px;text-align:center;color:var(--muted);cursor:pointer;font-size:14px}.drop:hover{border-color:var(--blue);color:var(--blue)}.drop input{display:none}
+.pv{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pv .it{position:relative}.pv img,.pv .pdf{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;background:#fee2e2;color:#b91c1c;font-weight:600;font-size:11px}
+.pv button{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:0;background:#111827;color:#fff;font-size:12px;cursor:pointer;line-height:1}
+.quote{padding:0;overflow:hidden}.qh{background:var(--pale);padding:12px 16px;font-weight:600;color:var(--blue);border-bottom:1px solid var(--line)}.qb{padding:14px 16px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:14px}.kv span:first-child{color:var(--muted)}.kv span:last-child{text-align:right;font-weight:500}
+.tot{border-top:1px dashed var(--line);margin-top:8px;padding-top:10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tot b{font-size:14px}.tot .big{font-size:clamp(22px,6vw,26px);font-weight:700;color:var(--blue);line-height:1.1}
+.rs{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.4}.rs.bad{color:var(--err)}
+.qlock{margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--ok);border:1px solid var(--ok-b);font-size:13.5px;font-weight:500}
+.exact{text-align:center;padding:6px 0 2px}.exact .big{font-size:clamp(24px,7vw,30px);font-weight:700;color:var(--blue)}
+img.qr{display:block;max-width:100%;max-height:360px;border-radius:12px;margin:10px auto 0;border:1px solid var(--line)}
+.submitrow{display:flex;flex-direction:column;gap:8px}
+#formErr{color:var(--err);font-size:14px;font-weight:500;text-align:center}#formErr:empty{display:none}
+#page.locked{pointer-events:none;opacity:.5}
+#exp{display:none;position:sticky;top:46px;z-index:20;margin:0 0 14px;padding:12px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:12px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:500}
+.ticker{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line);overflow:hidden;box-shadow:0 2px 8px rgba(29,117,189,.08)}
+.track{display:inline-flex;white-space:nowrap;animation:tkmove var(--dur,40s) linear infinite;will-change:transform}
+.ticker:hover .track{animation-play-state:paused}
+.tk{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;font-size:clamp(12px,3.2vw,13.5px);color:var(--text)}
+.tk b{font-weight:600}.tk .sep{color:#9ec9e6}.tk .lbl{color:var(--muted)}
+.tk .dot{display:inline-block;line-height:1}
+@keyframes tkmove{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.ticker{overflow-x:auto}}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--pale);padding:4px;border-radius:14px}
+.seg button{border:0;background:transparent;border-radius:10px;padding:10px 4px;font:inherit;font-size:clamp(12.5px,3.4vw,14px);font-weight:600;color:var(--blue);cursor:pointer;line-height:1.2}
+.seg button.sel{background:#fff;color:var(--text);box-shadow:0 1px 4px rgba(29,117,189,.25)}
+.seg button:disabled{opacity:.55;cursor:not-allowed}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:inherit;text-align:left;cursor:pointer;color:var(--text);line-height:1.25}
+.tile b{display:block;font-size:14.5px;font-weight:600}.tile small{display:block;color:var(--muted);font-size:12px}
+.tile.sel{border-color:var(--blue);background:var(--pale)}.tile:disabled{opacity:.5;cursor:not-allowed}
+.dock{display:none}
+@media(max-width:899px){
+  .desk{display:none!important}
+  .quote{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;border-radius:18px 18px 0 0;border-bottom:0;box-shadow:0 -8px 28px rgba(0,0,0,.16);padding-bottom:env(safe-area-inset-bottom);background:#fff}
+  .qh{padding:10px 14px;cursor:pointer;border-bottom:0;background:#fff;position:relative}
+  .qh::before{content:"";position:absolute;top:5px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:4px;background:#d5dde3}
+  .qtitle{display:none}
+  .dock{display:flex;align-items:center;gap:10px;width:100%;padding-top:6px}
+  .dock .dt{flex:1;min-width:0}.dock .dt small{display:block;color:var(--muted);font-size:12px;line-height:1.1;font-weight:400}.dock .dt b{font-size:19px;color:var(--blue);font-weight:700}
+  .chev{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pale);position:relative}
+  .chev::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-left:2.5px solid var(--blue);border-top:2.5px solid var(--blue);border-radius:2px;transform:translate(-50%,-30%) rotate(45deg);transition:transform .2s}
+  .quote.open .chev::before{transform:translate(-50%,-70%) rotate(225deg)}
+  .dock .btn{padding:11px 18px;white-space:nowrap}
+  .qb{display:none;max-height:52vh;overflow:auto;border-top:1px solid var(--line)}
+  .quote.open .qb{display:block}
+}
+[data-f],.sec{scroll-margin-top:60px}
+#ntw{position:fixed;inset:0;background:rgba(28,28,28,.5);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+#ntw .nt{width:100%;max-width:420px;max-height:92vh;overflow-y:auto;background:#fff;border-radius:16px;padding:20px;border:1px solid var(--line);box-shadow:0 10px 35px rgba(0,0,0,.2);animation:ntIn .25s ease}
+@keyframes ntIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#ntw .nt-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+#ntw .nt-tag{background:var(--pale);color:var(--blue);font-size:11px;font-weight:600;letter-spacing:.8px;padding:6px 10px;border-radius:6px}
+#ntw .nt-x{border:0;background:none;font-size:26px;line-height:1;color:var(--muted);cursor:pointer;padding:0 4px}
+#ntw h3{margin:0 0 4px;font-size:18px;font-weight:600;color:var(--blue)}
+#ntw .nt-sub{margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.5}
+#ntw .nt-g{border:1px solid var(--line);border-radius:12px;padding:6px 12px 8px;margin-bottom:12px}
+#ntw .nt-gt{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.6px;padding:8px 0 4px;color:var(--text)}
+#ntw .nt-dot{width:9px;height:9px;border-radius:50%}
+#ntw .ok .nt-dot{background:#24966b}#ntw .no .nt-dot{background:#d65b5b}
+#ntw .nt-i{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #eef7fc;font-size:13.5px;font-weight:500}
+#ntw .nt-i:first-of-type{border-top:0}
+#ntw .ok .nt-i b{color:#24966b;font-size:17px}#ntw .no .nt-i b{color:#d65b5b;font-size:17px}
+#ntw .nt-n{background:var(--pale);color:var(--blue);border-radius:8px;padding:9px 11px;font-size:12.5px;line-height:1.5;margin:6px 0 4px}
+#ntw .nt-fine{margin:2px 0 14px;font-size:12.5px;color:var(--muted);line-height:1.5;text-align:center}
+#ntw .nt-ft{text-align:center;font-size:10.5px;letter-spacing:.8px;color:#9a9b9d;margin-top:12px}
+#rvw{position:fixed;inset:0;background:rgba(28,28,28,.45);display:none;place-items:center;z-index:55;padding:14px}
+.rv{background:#fff;border-radius:16px;width:min(100%,460px);max-height:88vh;display:flex;flex-direction:column;text-align:left}
+.rv h3{margin:0;padding:16px 18px 10px;font-size:18px;font-weight:600;color:var(--primary)}
+#rvBody{padding:0 18px;overflow:auto;flex:1}
+.rrow{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--pale);font-size:14px}.rrow span:first-child{flex:0 0 38%;color:var(--muted)}.rrow span:last-child{flex:1;font-weight:500;overflow-wrap:anywhere;min-width:0}
+.rvbtns{display:flex;gap:10px;padding:12px 18px 16px}.rvbtns .btn{flex:1;padding:12px 8px}
+#ovl{position:fixed;inset:0;background:rgba(28,28,28,.45);display:none;place-items:center;z-index:60}
+#ovl .modal{background:#fff;border-radius:16px;padding:22px;width:min(92%,380px);text-align:center}
+.prog .pt{font-weight:500;color:var(--blue)}.prog .bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:12px}.prog .bar i{display:block;height:100%;width:8%;background:var(--primary);border-radius:99px;transition:width .9s ease}
+.done{text-align:center;padding:26px 18px}.done h2{justify-content:center;color:var(--primary);font-size:clamp(20px,5.6vw,26px)}
+.done .ref{display:inline-block;margin-top:10px;padding:8px 16px;border-radius:12px;background:var(--pale);border:1px solid var(--line);font-weight:600;color:var(--blue)}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:70}
+#nameLbl{margin-bottom:2px}#nameHint{margin:0 0 8px;font-size:13px;line-height:1.35;color:var(--muted)}
+input:disabled,select:disabled,textarea:disabled{background:#f5fafd;color:#58595b;cursor:not-allowed;opacity:1;-webkit-text-fill-color:#58595b}
+.chk input:disabled+span{opacity:.65}.drop.dis{opacity:.5;pointer-events:none}.pv button:disabled{display:none}
+details>summary{list-style:none;display:flex;align-items:center;gap:10px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:var(--pale) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%231d75bd' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .2s}
+details[open]>summary::before{transform:rotate(180deg)}
+.ld{opacity:.6}.tk b,.tk [data-tk]{transition:opacity .4s}
+.qrw{display:flex;justify-content:center;margin:14px 0 4px}.qrw svg{width:min(220px,62vw);height:auto;border:1px solid var(--line);border-radius:14px;padding:6px;background:#fff}
+.btnrow{display:flex;gap:10px;margin-top:12px}.btnrow .btn{flex:1;text-decoration:none;text-align:center}
+.btn.dis{opacity:.45;pointer-events:none}
+@keyframes upd{0%{background:rgba(39,169,225,0)}18%{background:rgba(39,169,225,.30);transform:scale(1.05)}100%{background:rgba(39,169,225,0);transform:scale(1)}}
+@keyframes chg{0%{background:rgba(251,191,36,0)}18%{background:rgba(251,191,36,.55);transform:scale(1.09)}100%{background:rgba(251,191,36,0);transform:scale(1)}}
+.upd,.chg{display:inline-block;border-radius:8px;animation:upd 1.6s ease-out}.chg{animation-name:chg}
+@keyframes beat{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.livedot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:6px;vertical-align:1px;animation:beat 1.8s infinite}
+@media(prefers-reduced-motion:reduce){.upd,.chg,.livedot{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="t"><b>Direct Bank Transfer Payment Service</b></div>
+</header>
+<div class="ticker" id="ticker" aria-label="Live rates and status"><div class="track" id="track"></div></div>
+<div class="wrap">
+  <div id="page">
+  <div class="layout" id="layout">
+    <section class="sec" id="s-svc">
+      <h2><span class="n">1</span>Choose your service</h2>
+      <div class="f" data-f="svc"><div class="seg" id="svc" role="radiogroup"></div><div class="hint" id="svcDesc" style="margin-top:8px"></div><div class="err" data-e="svc"></div></div>
+    </section>
+
+    <section class="sec" id="s-amt">
+      <h2><span class="n">2</span>How much would you like to transfer?</h2>
+      <div class="f" data-f="amount"><label for="amount" id="amtLbl">Amount to Transfer</label><input type="text" id="amount" inputmode="numeric" autocomplete="off" placeholder="Choose a service first"><div class="err" data-e="amount"></div></div>
+      <div id="amtExtra"></div>
+      <div class="desk" style="margin-top:14px"><button class="btn p full" type="button" id="go">Proceed ›</button></div>
+    </section>
+
+    <aside class="quote" id="quote">
+      <div class="qh" id="qh">
+        <span class="qtitle">Your quote</span>
+        <div class="dock"><div class="dt"><small>Amount to pay</small><b id="mTot">—</b></div><span class="chev" id="chev" aria-hidden="true"></span><button type="button" class="btn p" id="dockBtn">Proceed ›</button></div>
+      </div>
+      <div class="qb" id="qbody"></div>
+    </aside>
+
+    <div id="stage2" hidden>
+      <section class="sec" id="s-recv" data-step="3"><h2><span class="n">3</span>Receiver's bank details</h2><div id="recvBody"></div></section>
+      <section class="sec" id="s-client" data-step="4">
+        <h2><span class="n">4</span>Your details</h2>
+        <div class="f" data-f="cName"><label for="cName">Client's Name</label><input type="text" id="cName" autocomplete="name"><div class="err" data-e="cName"></div></div>
+        <div class="f" data-f="cEmail"><label for="cEmail">Email <small>(the client will be notified at this address)</small></label><input type="email" id="cEmail" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="you@email.com"><div class="chips" id="emailSug" style="margin-top:8px"></div><div class="err" data-e="cEmail"></div></div>
+        <div class="f"><label for="cPromo">Referrer Promo Code / Email <small>(optional)</small></label><input type="text" id="cPromo" autocomplete="off" placeholder="Request No./Email of the referrer"></div>
+      </section>
+      <section class="sec" id="s-safety" data-step="5">
+        <h2><span class="n">5</span>Safety guidelines</h2>
+        <details><summary>Read Safety Guidelines &amp; Disclaimer</summary><div class="in" id="safetyBody"></div></details>
+        <div class="f" data-f="agree" style="margin-top:14px"><label class="chk"><input type="checkbox" id="agree"><span>I have read, understood, and agreed to the Safety Guidelines, Disclaimer, and Data Privacy Notice</span></label><div class="err" data-e="agree"></div></div>
+      </section>
+    </div>
+    <div class="submitrow" id="submitrow" hidden>
+      <div id="formErr"></div>
+      <button class="btn p full desk" type="button" id="submit">Review &amp; Submit ›</button>
+    </div>
+  </div>
+  </div>
+</div>
+<section id="about" style="max-width:1060px;margin:28px auto 40px;padding:0 16px;color:#58595b;font-size:13px;line-height:1.7;font-family:Poppins,system-ui,sans-serif">
+<h2 style="font-size:16px;color:#1d75bd;margin:0 0 8px">Bank transfers from the Philippines to Korea and Thailand</h2>
+<p style="margin:0 0 8px">Hanul Services helps you send money from the Philippines to South Korean and Thai bank accounts. Choose Korean Bank Transfer (KRBT), Korean Bank Transfer Rush (KRBTR, 5–10 minutes) or Thailand Bank Transfer (THBT), enter the amount and the receiver's details, and see your quote right away.</p>
+<p style="margin:0 0 8px">Your rate is locked when you click Submit. You then get a personal payment link and can pay by GCash, MariBank, Vybe, BPI, RCBC, QR PH, Wise or Remitly. Funds are processed by our team after your proof of payment is verified.</p>
+<p style="margin:0">Questions? Visit <a href="https://www.hanulservices.com" style="color:#1d75bd">hanulservices.com</a>.</p></section>
+<div id="ntw" role="dialog" aria-modal="true" aria-labelledby="ntT"><div class="nt">
+<div class="nt-top"><span class="nt-tag">IMPORTANT NOTICE</span><button type="button" class="nt-x" id="ntX" aria-label="Close">&times;</button></div>
+<h3 id="ntT">Before you send your request</h3>
+<p class="nt-sub">Please check which transfer directions we support.</p>
+<div class="nt-g ok"><div class="nt-gt"><span class="nt-dot"></span>SUPPORTED TRANSFERS</div>
+<div class="nt-i"><span>PHP → KRW</span><b>✓</b></div><div class="nt-i"><span>PHP → THB</span><b>✓</b></div><div class="nt-i"><span>Other currencies → KRW / THB</span><b>✓</b></div>
+<div class="nt-n">Other currencies are accepted as long as you can pay via Wise or Remitly.</div></div>
+<div class="nt-g no"><div class="nt-gt"><span class="nt-dot"></span>NOT SUPPORTED</div>
+<div class="nt-i"><span>KRW → PHP</span><b>✕</b></div><div class="nt-i"><span>THB → PHP</span><b>✕</b></div><div class="nt-i"><span>KRW / THB → Other currencies</span><b>✕</b></div></div>
+<p class="nt-fine">Refunds of Korean and Thai bank transfers (including other currencies) to a Philippine bank account or e-wallet are not possible for security reasons. Please understand. Thank you.</p>
+<button type="button" class="btn p full" id="ntOk">I understand ›</button>
+</div></div>
+<div id="rvw"><div class="modal rv"><h3>Review your request</h3><div id="rvBody"></div><div id="rvNote" style="padding:10px 18px 0"></div><div class="rvbtns"><button type="button" class="btn o" id="rvBack">Go back</button><button type="button" class="btn p" id="rvOk">Confirm &amp; Submit ›</button></div></div></div>
+<div id="ovl"><div class="modal"><div class="prog"><div class="pt" id="pt">Submitting your request…</div><div class="bar"><i id="pbar"></i></div></div></div></div>
+<canvas id="cf"></canvas>
+<script>
+/* =====================  CONFIG – EDIT THESE  ===================== */
+const CFG = {
+  // Google Apps Script web-app URL (see Code.gs). Leave '' for demo mode (nothing is sent).
+  SUBMIT_URL: 'https://script.google.com/macros/s/AKfycbwXI228ZQXaY4Kje8V2HYtzXcNAPdOXQ0a6sNqZnK2tkkP2OnVGHnT3BendbMKjhIhBdA/exec',
+
+  // LIVE DATA from your Google Sheet (Apps Script web apps deployed as "Anyone"). Leave '' for demo mode.
+  RATES_URL:  'https://script.google.com/macros/s/AKfycby_5Qcag-wrqH01WglQfvwH4K9_0m1R2P-NkA1T2Eao3jQ4aEjKessitFGlbgdRCjYQGA/exec',   // web-app URL of LiveData.gs -> {krw, thb, bunjang, rushrate, status}
+  STATUS_URL: '',   // optional: only if status comes from a separate script
+
+  RATE_PAGE_URL: 'https://www.hanulservices.com',   // where "Get a fresh rate" goes
+  RUSH_URL: 'https://www.hanulservices.com/services/krbt-rush',
+  CONTACT_URL: 'https://www.hanulservices.com/cs-talk',
+  PROMO_TC_URL: 'https://tinyurl.com/4df4ddkn'
+};
+
+/* =====================  SERVICE DEFINITIONS  ===================== */
+const KOREAN_BANKS = ["[신한은행] Shinhan Bank","[우리은행] Woori Bank","[하나은행] Hana Bank","[국민은행] Kookmin Bank","[한국씨티은행] Citibank Korea","[SC제일은행] Standard Chartered Bank Korea","[iM뱅크] iM Bank","[한국산업은행] Korea Development Bank","[중소기업은행] Industrial Bank of Korea","[한국수출입은행] Export-Import Bank of Korea","[NH농협은행] NongHyup Bank","[수협은행] Suhyup Bank","[부산은행] Busan Bank","[광주은행] Kwangju Bank","[제주은행] Jeju Bank","[전북은행] Jeonbuk Bank","[경남은행] Kyongnam Bank","[케이뱅크] K bank","[카카오뱅크] Kakao Bank","[토스뱅크] Toss Bank","[우체국] Korea Post (Post Office)","[새마을금고] MG Community Credit Cooperative","[신협] Shinhyup (Credit Union)","[산림조합] NFCF (Forestry Cooperative)","[저축은행] Mutual Savings Bank","[모건스탠리은행] Morgan Stanley","[미즈호은행] Mizuho Bank","[무궁화은행] MUFG Bank","[뱅크오브아메리카] Bank of America","[비엔피파리바은행] BNP Paribas","[중국건설은행] China Construction Bank","[중국공상은행] ICBC","[중국은행] Bank of China","[도이치은행] Deutsche Bank","[HSBC은행] HSBC","[제이피모간체이스은행] JPMorgan Chase","[한국은행] Bank of Korea"];
+const THAI_BANKS = ["ธนาคารกสิกรไทย Kasikorn Bank / KBank","ธนาคารกรุงเทพ Bangkok Bank / BBL","ธนาคารไทยพาณิชย์ Siam Commercial Bank / SCB","ธนาคารกรุงไทย Krung Thai Bank / KTB","ธนาคารกรุงศรีอยุธยา Bank of Ayudhya / Krungsri","ธนาคารทหารไทยธนชาต TMBThanachart Bank / TTB","ธนาคารซีไอเอ็มบี ไทย CIMB Thai Bank / CIMBT","ธนาคารยูโอบี United Overseas Bank (Thai) / UOB","ธนาคารแลนด์ แอนด์ เฮ้าส์ Land and Houses Bank / LH Bank","ธนาคารอิสลามแห่งประเทศไทย Islamic Bank of Thailand / IBank","ธนาคารเกียรตินาคินภัทร Kiatnakin Phatra Bank / KKP","ธนาคารไทยเครดิตเพื่อรายย่อย Thai Credit Retail Bank / TCRB","ธนาคารเพื่อการเกษตรและสหกรณ์การเกษตร Bank for Agriculture and Agricultural Cooperatives / BAAC","ธนาคารออมสิน Government Savings Bank / GSB","ธนาคารอาคารสงเคราะห์ Government Housing Bank / GHB","ธนาคารเพื่อการส่งออกและนำเข้าแห่งประเทศไทย Export-Import Bank of Thailand / EXIM Bank","ธนาคารพัฒนาวิสาหกิจขนาดกลางและขนาดย่อมแห่งประเทศไทย SME Development Bank / SME Bank","ธนาคารฮ่องกงและเซี่ยงไฮ้แบงกิ้งคอร์ปอเรชั่น HSBC Thailand / HSBC","ธนาคารซิตี้แบงก์ Citibank Thailand / Citi","ธนาคารดอยซ์แบงก์ Deutsche Bank Thailand / DB","ธนาคารมิซูโฮ Mizuho Bank Thailand / Mizuho","ธนาคารซูมิโตโม มิตซุย แบงกิ้ง คอร์ปอเรชั่น Sumitomo Mitsui Banking Corporation / SMBC","ธนาคารบีเอ็นพี พารีบาส์ BNP Paribas Thailand / BNP","ธนาคารแห่งประเทศจีน Bank of China (Thai) / BOC","ธนาคารอินเดียนโอเวอร์ซีส์ Indian Overseas Bank Thailand / IOB"];
+
+const KR_SAFETY = `<p><b>Third-Party Service Disclaimer:</b> Hanul Services acts strictly as a third-party facilitator for fund transfers to South Korean bank accounts. The client assumes full legal responsibility for the transaction's outcome, including the source of funds and the intent behind the remittance. Hanul Services cannot intervene in external disputes, and once the transfer is processed and completed, the transaction is FINAL and cannot be cancelled, recalled, or refunded.</p>
+    <p><b>Fraud Prevention &amp; Verification Tools:</b> When trading with individuals on social media (X/Twitter, Facebook, IG), always verify the seller's identity and contact information. If they refuse to provide a copy of their bankbook, do not proceed. We recommend:<br>• <b>The Cheat:</b> search the seller's information at thecheat.co.kr.<br>• <b>Cyber Bureau Verification Tool:</b> Korean National Police Agency (police.go.kr/www/security/cyber/cyber04.jsp) to check if the seller's phone number or account has been reported for fraud in the last 3 months. No Korean phone number or app needed.</p>
+    <p><b>Anti-Scam Alert (3-Way / Triangle Scam):</b> We strictly prohibit use of our services for illegal activities or fraudulent schemes. In a 3-way scam, a scammer acts as a middleman, tricking a buyer into sending money directly to an innocent seller's account, then stealing the goods or a refund. Ensure the depositor's name exactly matches the buyer's name on their official ID, and search the seller's account number on social media for flags.</p>
+    <p><b>Receiver Data Accuracy:</b> It is the client's sole responsibility to provide the EXACT bank name, account number, and full legal name of the receiver. Hanul Services will not be liable for delayed transactions, bounce-backs, or funds credited to the wrong account due to incorrect details.</p>
+    <p><b>High-Risk Account List:</b> If your intended recipient's name matches any of the following, we strongly advise against proceeding: 강동현 | 강나린 | 김호선 | 김시현 | 김민기 | 손하윤 | 송하윤</p>
+    <p><b>Data Privacy &amp; System Automation Notice:</b> By submitting, you agree that your submission is automatically and securely synchronized with our internal operations logging systems (via Google Workspace encryption protocols) for tracking, data integrity and swift processing. All personal information, bank account details and uploaded proof of payment are handled with strict confidentiality, used solely for verification, tracking and operational security, and never shared with unauthorized third parties.</p>`;
+
+const STATUS_WINDOWS = `<p><b>Current status &amp; operational windows (PHT / GMT+8)</b><br>
+      🟢 <b>Operations Active (all other times):</b> real-time processing and verification.<br>
+      🟡 <b>High Volume Queue:</b> expect processing delays during peak periods; requests are processed in order of receipt.<br>
+      💤 <b>Off-Hours (22:00 – 07:59):</b> queue open for priority next-day processing.<br>
+      ☕ <b>System Maintenance (11:30–12:29 Lunch | 17:00–18:29 Break | 19:00–19:59 Dinner):</b> temporary pause.</p>`;
+
+/* DETECT-START — suggests Korean banks from the first digits of the account number (suggestion only; client can always pick another) */
+const rg = (a, b) => Array.from({length: b - a + 1}, (_, i) => String(a + i));
+const KR_PREFIX = [   // [tag in KOREAN_BANKS, prefixes, optional exact account-number length]
+  ['한국산업은행', ['013', '020', '019', '011', '022']],
+  ['중소기업은행', ['001']],
+  ['수협은행', ['101', '201', '102', '202', '209', '103', '208', '106', '108', '113', '114', '206']],
+  ['NH농협은행', ['3']],                       // pattern 3XX (weak)
+  ['우리은행', ['1']],                          // pattern 1XXX (weak)
+  ['iM뱅크', ['505', '508', '502', '501', '504']],
+  ['부산은행', ['101', '102', '112', '103', '109', '113']],
+  ['광주은행', ['107', '108', '109', '121', '123', '124', '122', '103', '101', '127']],
+  ['제주은행', [...rg(700, 709), ...rg(711, 714), ...rg(769, 779)]],
+  ['새마을금고', ['002', '003', '004', '072', '090', '091', '092', '093', ...rg(801, 810), ...rg(851, 860)]],
+  ['신협', ['131', '132', '134', '731', '137', '138', '142']],
+  ['우체국', ['100', '530', '190', '110', '120'], 12],   // newer 12-digit Korea Post accounts
+  ['신한은행', [...rg(100, 161), '180']],
+  ['케이뱅크', ['1001', '1002', '1005', '1102']],
+  ['카카오뱅크', ['3333', '3388', '3355', '3310', '777', '979']],
+  ['토스뱅크', ['100', '106', '200', '300', '150', '700', '190']]
+];
+function detectBanks(accNo, banks, max = 4) {
+  const d = String(accNo).replace(/\D/g, ''), hits = [];
+  KR_PREFIX.forEach(([tag, prefixes, len], order) => {
+    if (len && d.length !== len) return;
+    const best = prefixes.filter(p => d.startsWith(p)).reduce((m, p) => Math.max(m, p.length), 0);
+    const label = banks.find(b => b.startsWith('[' + tag + ']'));
+    if (best && label) hits.push({label, best, order});
+  });
+  return hits.sort((a, b) => b.best - a.best || a.order - b.order).slice(0, max).map(h => h.label);   // longest (most specific) prefix first
+}
+/* DETECT-END */
+
+const SERVICES = {
+  KRBT: {
+    code: 'KRBT', title: 'Korean Bank Transfer Request', flag: '🇰🇷', cur: 'KRW',
+    pick: {label: '🇰🇷 Korean Bank Transfer', sub: 'KRBT · standard · 15–180 min processing'},
+    liveKey: 'krw', rateMode: 'multiply', fallbackRate: 0.0425, fallbackStatus: '🟢 Operations Active',
+    rateText: r => `1 KRW = ${r} PHP`, fee: 1500,
+    methods: ['bank', 'gcash', 'maya', 'wise'], payBankIds: null,
+    gcashMax: 200000, gcashChannel: 'GCash (via Gcash to Gcash only) ***for KRW200,000 and below only)',
+    wiseBankName: 'MARIBANK PHILIPPINES (A RURAL BANK) INC.', proofMax: 3,
+    showRush: true, depositorNote: true, tagline: '',
+    structured: true, detect: true,
+    bankTypes: ['Individual / Personal Bank Account', 'Business Bank Account', 'Virtual Bank Account'],
+    typeAsk: 'What type of bank account is it? (계좌유형)',
+    banks: KOREAN_BANKS, otherLabel: 'Other (I have a Korean bank QR)', otherMaxAmount: 0,
+    bankAsk: 'Which bank (은행)? Choose <b>Other</b> if you only have a QR.',
+    qrName: 'Korean bank QR', qrMax: 1, qrPdf: false,
+    acctAsk: 'Enter the <b>Bank Account Number</b> (계좌번호). Digits and dashes only.', acctMin: 0, acctMax: 0,
+    nameAsk: 'What is the <b>Bank Account Name</b> (계좌성함)?<br><small style="color:#58595b">Must match the receiver\'s exact legal name.</small>',
+    thanks: 'Korean Bank Transfer Request Submitted',
+    promoHTML: `<b>Promo Alert! 🌟</b><br><b>Refer a friend → BOTH get cashback</b> on their first transfer:<br>💰 <b>500 KRW</b> (approx. <b>₱24</b>) for KRBT. No minimum transfer amount. Unlimited referrals (new clients only). You'll be able to enter the referrer's Request No. or email near the end.<br><br>OR: <b>Do 5 transfers Sun–Sat → ₱80 cashback!</b> First 5 qualifiers/week only. Sent via INSTAPAY/Wise, no fees.<br><a href="${CFG.PROMO_TC_URL}" target="_blank" rel="noopener">Full T&amp;Cs</a>`,
+    timelineSummary: 'View operational timelines & processing speeds',
+    timelineHTML: `<p><b>SERVICE NOTICE &amp; OPERATIONAL TIMELINES</b></p>
+      <p>⏱️ <b>Rate Guarantee:</b> This live rate updates every 3 minutes on weekdays (excluding weekends and holidays). Your rate is locked when you click Submit. You then have <b>90 seconds</b> to go to the payment page and choose your <b>method of payment</b>, followed by <b>3 minutes</b> to send your payment, upload your proof of payment, and submit.</p>
+      ${STATUS_WINDOWS}
+      <p><i>You may submit at any time; requests during off-hours or maintenance are securely queued and processed first-come, first-served when operations resume.</i></p>
+      <p><b>Processing Time vs. Delivery Time</b><br>• <b>Processing (15–180 min):</b> time for our team to review your request, verify payment and queue your transaction.<br>• <b>Delivery (Instant):</b> how fast funds arrive AFTER processing, depending on the routing channel.</p>`,
+    safetyHTML: KR_SAFETY
+  },
+
+  KRBTR: {
+    code: 'KRBTR', title: 'Korean Bank Transfer Request (Rush)', flag: '⚡', cur: 'KRW',
+    pick: {label: '⚡ Korean Bank Transfer – Rush', sub: 'KRBTR · 5–10 min processing · no service fee'},
+    liveKey: 'rushrate', rateMode: 'multiply', fallbackRate: 0.0430, fallbackStatus: '🟢 Operations Active',
+    rateText: r => `1 KRW = ${r} PHP`, fee: 0,
+    methods: ['bank', 'wise'], payBankIds: ['maribank'],
+    gcashMax: 0, gcashChannel: '',
+    wiseBankName: 'MariBank', proofMax: 5,
+    showRush: false, depositorNote: false,
+    tagline: 'Guaranteed processing within 5–10 minutes upon payment verification.',
+    structured: false,
+    bankTextPh: '은행 Bank :\n계좌번호 Bank Account Number :\n계좌성함 Bank Account Name (optional) :',
+    thanks: 'Korean Bank Transfer Request Submitted',
+    promoHTML: '',
+    timelineSummary: 'View operational timelines & rate lock',
+    timelineHTML: `<p>⏱️ <b>Rate Lock Window:</b> Your exchange rate is locked when you click Submit. You then have <b>90 seconds</b> to go to the payment page and choose your <b>method of payment</b>, followed by <b>3 minutes</b> to complete your transfer, upload your receipt, and hit Submit.</p>
+      ${STATUS_WINDOWS}`,
+    safetyHTML: KR_SAFETY
+  },
+
+  THBT: {
+    code: 'THBT', title: 'Thailand Bank Transfer Request', flag: '🇹🇭', cur: 'THB',
+    pick: {label: '🇹🇭 Thailand Bank Transfer', sub: 'THBT · 10–60 min processing'},
+    liveKey: 'thb', rateMode: 'divide', fallbackRate: 0.55, fallbackStatus: '🟢 Operations Active',
+    // NOTE: your Fillout math divides THB by the rate, so the rate is THB per 1 PHP. Label matches the math:
+    rateText: r => `1 PHP = ${r} THB`, fee: 50,
+    methods: ['bank', 'gcash', 'maya', 'wise'], payBankIds: null,
+    gcashMax: 5000, gcashChannel: 'GCash (via Gcash to Gcash only) ***for THB5000 and below only)',
+    wiseBankName: 'MARIBANK PHILIPPINES (A RURAL BANK) INC.', proofMax: 3,
+    showRush: false, depositorNote: false, tagline: '',
+    structured: true,
+    bankTypes: ['Individual / Personal Bank Account', 'Business Bank Account'],
+    typeAsk: 'What type of bank account is it?',
+    banks: THAI_BANKS, otherLabel: 'Other (I have a Thai bank QR)', otherMaxAmount: 1000,
+    otherBlocked: 'A <b>Thai bank QR</b> can only be used for transfers of <b>THB 1,000 or less</b>. For a larger amount, please choose the bank from the list and enter the account number.',
+    bankAsk: 'Which bank? Choose <b>Other</b> only if you have a Thai bank QR (THB 1,000 and below).',
+    qrName: 'Thai bank QR', qrMax: 1, qrPdf: false,
+    acctAsk: 'Enter the <b>Bank Account Number</b> (10–15 digits).', acctMin: 10, acctMax: 15,
+    nameAsk: 'What is the <b>Bank Account Name</b>?<br><small style="color:#58595b">To avoid delays, please provide the complete name of the account holder in English.</small>',
+    thanks: 'Thailand Bank Transfer Request Submitted',
+    promoHTML: `<b>Promo Alert! 🌟</b><br><b>Refer a friend → BOTH get cashback</b> on their first transfer:<br>💰 <b>15 THB</b> (approx. <b>₱29</b>) for THBT. No minimum transfer amount. Unlimited referrals (new clients only). You'll be able to enter the referrer's Request No. or email near the end.<br><br>OR: <b>Do 5 transfers Sun–Sat → ₱80 cashback!</b> First 5 qualifiers/week only. Sent via INSTAPAY/Wise, no fees.<br><a href="${CFG.PROMO_TC_URL}" target="_blank" rel="noopener">Full T&amp;Cs</a>`,
+    timelineSummary: 'View operational timelines & processing rules',
+    timelineHTML: `<p><b>SERVICE NOTICE &amp; OPERATIONAL TIMELINES</b></p>
+      <p>⏱️ <b>Rate Lock:</b> This exchange rate is locked when you click Submit. You then have <b>90 seconds</b> to go to the payment page and choose your <b>method of payment</b>, followed by <b>3 minutes</b> to make your payment, upload your payment proof, and submit.</p>
+      ${STATUS_WINDOWS}
+      <p><i>You may submit at any time; requests during off-hours or maintenance are securely queued and processed first-come, first-served when operations resume.</i></p>
+      <p><b>Processing Time vs. Delivery Time</b><br>• <b>Processing (10–60 min):</b> time for our team to review your request, verify payment and queue your transaction.<br>• <b>Delivery (Instant to up to 5 business days):</b> how fast funds arrive AFTER processing, depending on the routing channel.</p>
+      <p><b>Dynamic Best-Rate Routing &amp; Timelines</b><br>To get the <b>highest possible payout</b>, Hanul Services routes your transaction through whichever verified, secure channel offers the best live rate at that moment:<br>• <b>Under THB 1,000 &amp; special tiers:</b> usually direct local bank channels (Thai Bank QR available). Processing <b>30–60 min</b>, then real-time delivery.<br>• <b>THB 1,001+ &amp; high-volume tiers:</b> usually trusted global clearing networks or specialized private accounts. Processing <b>~10–30 min</b>; delivery from a few minutes up to standard network clearing days.<br>• <b>Flexible channel selection:</b> if a private bank partner offers a better rate on large amounts (e.g. <b>THB 30,000+</b>) we route through them. Speeds may adjust <b>without prior notice</b>.</p>
+      <p><b>Bank Maintenance &amp; Network Reversals (Bouncing Notice)</b><br>• <b>Standard queue delays:</b> during bank maintenance or heavy congestion, allow up to <b>8–24 hours</b> for funds to reflect.<br>• <b>Global network reversals / bounces:</b> if a receiving bank rejects a transfer (account flags, maintenance, data mismatch), funds undergo an automated bounce-back. Reversals and re-routing/refund clearance can take <b>5–15 business days</b>.</p>`,
+    safetyHTML: `<p><b>1. Secure &amp; Final Processing:</b> Hanul Services utilizes dynamic multi-channel routing networks (combining direct local rails and global clearing partners) to execute remittances to Thailand bank accounts. Once a transfer request has been processed and executed through our networks, the transaction is <b>FINAL</b> and cannot be cancelled, recalled, modified, or refunded.</p>
+    <p><b>2. Anti-Scam Alert (Strict Prohibition of 3-Way / Triangle Scams):</b> We strictly prohibit the use of our services for illicit activities, fraud, or 3-way/triangle scams. You are required to thoroughly verify the identity and legitimacy of the party you are transacting with on social media platforms (X/Twitter, Facebook, Instagram, etc.). Hanul Services acts strictly as your remittance provider and will <b>not be held liable</b> for any third-party scams, external financial losses, or dispute claims.</p>
+    <p><b>3. Third-Party Facilitator Limit &amp; Legal Responsibility:</b> Hanul Services operates strictly as a digital concierge and logistics facilitator for your payment routing request. The client bears <b>full legal and financial responsibility</b> for the lawful origin of funds and the underlying intent behind the transaction.</p>
+    <p><b>4. Receiver Data Accuracy &amp; Network Bounces (5–15 Day Reversal Rule):</b> It is the client's sole responsibility to input the <b>EXACT Bank Name, Account Number, and Full Legal Beneficiary Name</b>. Hanul Services is <b>not liable</b> for transfer delays, network bounces, failed transactions, or funds credited to an unintended account resulting from typographical errors or incorrect details provided in this form. If incorrect beneficiary details or receiving bank rejections cause an international network payout to bounce back, the client acknowledges that international network clearing protocols require <b>5 to 15 business days</b> to process reversals before funds can be re-routed or refunded.</p>
+    <p><b>5. Dynamic Routing &amp; Timeline Expectations:</b> To secure the <b>maximum payout</b> for our clients, processing routes are selected based on live rate optimization. Delivery speeds vary depending on whether direct local rails (instant delivery after <b>30–60 min</b> processing) or global partner networks (faster processing, multi-day delivery window) are utilized. Timelines may adjust <b>without prior notice</b> based on live rate availability.</p>
+    <p><b>Data Privacy &amp; System Automation Notice:</b> By submitting this form, you agree that your submission is automatically and securely synchronized with our internal operations logging systems (via Google Workspace encryption protocols) for instant tracking, data integrity, and swift processing. All personal information, bank account details, and uploaded proof of payment documents are handled with strict confidentiality, used solely for transaction verification, tracking, and operational security, and will never be shared with unauthorized third parties.</p>`
+  }
+};
+const SERVICE_ORDER = ['KRBT', 'KRBTR', 'THBT'];
+
+/* ---- tiny QR code generator (byte mode, ECC M, versions 1-10) ---- */
+const QR = (() => {
+  const EXP = new Array(512), LOG = new Array(256); { let x = 1; for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11d; } for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255]; }
+  const gmul = (a, b) => (a && b) ? EXP[LOG[a] + LOG[b]] : 0;
+  const BLOCKS = [null, [[1, 26, 16]], [[1, 44, 28]], [[1, 70, 44]], [[2, 50, 32]], [[2, 67, 43]], [[4, 43, 27]], [[4, 49, 31]], [[2, 60, 38], [2, 61, 39]], [[3, 58, 36], [2, 59, 37]], [[4, 69, 43], [1, 70, 44]]];
+  const ALIGN = [null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]];
+  function rsGen(deg) { let r = [1]; for (let i = 0; i < deg; i++) { const nr = new Array(r.length + 1).fill(0); for (let j = 0; j < r.length; j++) { nr[j] ^= r[j]; nr[j + 1] ^= gmul(r[j], EXP[i]); } r = nr; } return r; }
+  function rsRem(data, gen) { const res = new Array(gen.length - 1).fill(0); for (const b of data) { const f = b ^ res.shift(); res.push(0); for (let i = 0; i < res.length; i++) res[i] ^= gmul(gen[i + 1], f); } return res; }
+  function matrix(text) {
+    const bytes = [...new TextEncoder().encode(text)];
+    let v = 1; for (; v <= 10; v++) { const cap = BLOCKS[v].reduce((s, g) => s + g[0] * g[2], 0); if (4 + (v < 10 ? 8 : 16) + 8 * bytes.length <= cap * 8) break; }
+    if (v > 10) throw new Error('QR: text too long');
+    const groups = BLOCKS[v], capCw = groups.reduce((s, g) => s + g[0] * g[2], 0), size = 17 + 4 * v;
+    const bits = []; const push = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+    push(4, 4); push(bytes.length, v < 10 ? 8 : 16); bytes.forEach(b => push(b, 8));
+    push(0, Math.min(4, capCw * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+    for (let p = 0xEC; bits.length < capCw * 8; p ^= 0xEC ^ 0x11) push(p, 8);
+    const cw = []; for (let i = 0; i < bits.length; i += 8) cw.push(parseInt(bits.slice(i, i + 8).join(''), 2));
+    const blocks = []; let pos = 0;
+    groups.forEach(([cnt, total, dlen]) => { for (let k = 0; k < cnt; k++) { const d = cw.slice(pos, pos + dlen); pos += dlen; blocks.push({d, e: rsRem(d, rsGen(total - dlen))}); } });
+    const out = [], maxD = Math.max(...blocks.map(b => b.d.length)), maxE = blocks[0].e.length;
+    for (let i = 0; i < maxD; i++) blocks.forEach(b => { if (i < b.d.length) out.push(b.d[i]); });
+    for (let i = 0; i < maxE; i++) blocks.forEach(b => out.push(b.e[i]));
+    const mod = Array.from({length: size}, () => new Array(size).fill(false)), fn = Array.from({length: size}, () => new Array(size).fill(false));
+    const setFn = (x, y, d) => { mod[y][x] = d; fn[y][x] = true; };
+    for (let i = 0; i < size; i++) { setFn(6, i, i % 2 === 0); setFn(i, 6, i % 2 === 0); }
+    const finder = (cx, cy) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const d = Math.max(Math.abs(dx), Math.abs(dy)), x = cx + dx, y = cy + dy; if (x >= 0 && x < size && y >= 0 && y < size) setFn(x, y, d !== 2 && d !== 4); } };
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+    const ap = ALIGN[v], last = ap.length - 1;
+    ap.forEach((cy, i) => ap.forEach((cx, j) => { if ((i === 0 && j === 0) || (i === 0 && j === last) || (i === last && j === 0)) return; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) setFn(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }));
+    const drawFormat = mask => {
+      const data = (0 << 3) | mask; let rem = data; for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      const b = ((data << 10) | rem) ^ 0x5412, bit = i => ((b >>> i) & 1) !== 0;
+      for (let i = 0; i <= 5; i++) setFn(8, i, bit(i)); setFn(8, 7, bit(6)); setFn(8, 8, bit(7)); setFn(7, 8, bit(8)); for (let i = 9; i < 15; i++) setFn(14 - i, 8, bit(i));
+      for (let i = 0; i < 8; i++) setFn(size - 1 - i, 8, bit(i)); for (let i = 8; i < 15; i++) setFn(8, size - 15 + i, bit(i)); setFn(8, size - 8, true);
+    };
+    drawFormat(0);
+    if (v >= 7) { let rem = v; for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25); const b = (v << 12) | rem; for (let i = 0; i < 18; i++) { const bit = ((b >>> i) & 1) !== 0, a = size - 11 + i % 3, c = Math.floor(i / 3); setFn(a, c, bit); setFn(c, a, bit); } }
+    let k = 0; for (let right = size - 1; right >= 1; right -= 2) { if (right === 6) right = 5; for (let vert = 0; vert < size; vert++) for (let j = 0; j < 2; j++) { const x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert; if (!fn[y][x] && k < out.length * 8) { mod[y][x] = ((out[k >>> 3] >>> (7 - (k & 7))) & 1) !== 0; k++; } } }
+    const cond = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x, y) => x % 3 === 0, (x, y) => (x + y) % 3 === 0, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, (x, y) => x * y % 2 + x * y % 3 === 0, (x, y) => (x * y % 2 + x * y % 3) % 2 === 0, (x, y) => ((x + y) % 2 + x * y % 3) % 2 === 0];
+    const applyMask = m => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!fn[y][x] && cond[m](x, y)) mod[y][x] = !mod[y][x]; };
+    const penalty = () => {
+      let s = 0; const line = a => { let run = 1; for (let i = 1; i <= a.length; i++) { if (i < a.length && a[i] === a[i - 1]) run++; else { if (run >= 5) s += 3 + run - 5; run = 1; } } const str = a.map(x => x ? 1 : 0).join(''); for (const p of ['10111010000', '00001011101']) { let i = -1; while ((i = str.indexOf(p, i + 1)) >= 0) s += 40; } };
+      for (let y = 0; y < size; y++) line(mod[y]); for (let x = 0; x < size; x++) line(mod.map(r => r[x]));
+      for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++) if (mod[y][x] === mod[y][x + 1] && mod[y][x] === mod[y + 1][x] && mod[y][x] === mod[y + 1][x + 1]) s += 3;
+      const dark = mod.flat().filter(Boolean).length, tot = size * size; s += (Math.ceil(Math.abs(dark * 20 - tot * 10) / tot) - 1) * 10; return s;
+    };
+    let best = 0, bestP = Infinity;
+    for (let m = 0; m < 8; m++) { applyMask(m); drawFormat(m); const p = penalty(); if (p < bestP) { bestP = p; best = m; } applyMask(m); }
+    applyMask(best); drawFormat(best);
+    return mod;
+  }
+  function svg(text, px = 220) {
+    const m = matrix(text), n = m.length, q = 4; let d = '';
+    for (let y = 0; y < n; y++) { let x = 0; while (x < n) { if (m[y][x]) { let w = 1; while (x + w < n && m[y][x + w]) w++; d += `M${x + q} ${y + q}h${w}v1h-${w}z`; x += w; } else x++; } }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n + 2 * q} ${n + 2 * q}" width="${px}" height="${px}" shape-rendering="crispEdges" role="img" aria-label="QR code of your payment link"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#1c1c1c"/></svg>`;
+  }
+  return {matrix, svg};
+})();
+
+/* =====================  HELPERS  ===================== */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => Number(n).toLocaleString('en-PH', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const num = n => Number(n).toLocaleString('en-US');
+const r2 = n => Math.round(n * 100) / 100;
+const isPdf = f => f.type === 'application/pdf';
+const qs = new URLSearchParams(location.search);
+
+let S = null, RATE = 0, RATE_LIVE = false, STATUS = '';
+const RS = {state: 'idle', msg: ''};          // rate state: idle | loading | ok | err
+let LAST_UPDATED = '';
+const toPHP = x => S.rateMode === 'multiply' ? x * RATE : x / RATE;
+const LIVE_ON = () => !!(CFG.RATES_URL || CFG.STATUS_URL);
+const rateReady = () => !LIVE_ON() || RATE_LIVE;
+const PAGE_T0 = Date.now();
+const D = {amount: 0, bankQR: [], proof: [], method: '', payBank: ''};
+let locked = false, expired = false, busy = false, timerId = null, deadline = 0, refreshId = null, proceeded = false;
+
+/* ---------- live rates & status (Google Sheet via Apps Script) ---------- */
+const LIVE = {rates: null};
+const fmtPHT = d => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'}).formatToParts(d).map(x => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}:${p.second} GMT+8`;
+};
+const TK = {krw: 0, rush: 0, thb: 0, status: '', fail: false};   // values shown in the moving ticker
+function statusHTML(text) {
+  const m = String(text).match(/^\s*(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u), emo = m ? m[1] : '', rest = m ? m[2] : String(text);
+  const cls = {'🟢': 'e-ok', '🟡': 'e-warn', '💤': 'e-sleep', '☕': 'e-break'}[emo.replace('\uFE0F', '')] || 'e-ok';
+  return '<span class="lbl">Current Status:</span>' + (emo ? '<span class="dot ' + cls + '">' + emo + '</span>' : '') + '<b>' + esc(rest) + '</b>';
+}
+function flash(el, changed) {   // visible 'just updated' effect: blue wash = refreshed, amber wash = the value actually changed
+  if (!el) return; el.classList.remove('upd', 'chg'); void el.offsetWidth; el.classList.add(changed ? 'chg' : 'upd'); setTimeout(() => el.classList.remove('upd', 'chg'), 1800);
+}
+let tkBuilt = false;
+const TK_PH = {krw: 'Loading…', rush: 'Loading…', thb: 'Loading…', status: 'Current Status: Loading…'};   // 'Loading…' shown until the live data arrives
+const tkLoaded = k => k === 'status' ? !!TK.status : (TK[k] > 0 || TK.fail);
+function tkText(k) {
+  if (k === 'status') return TK.status ? statusHTML(TK.status) : TK_PH.status;
+  const f = {krw: SERVICES.KRBT, rush: SERVICES.KRBTR, thb: SERVICES.THBT}[k];
+  return TK[k] > 0 ? f.rateText(TK[k]) : TK.fail ? 'rate unavailable' : TK_PH[k];
+}
+let tkSized = false;
+function sizeTicker() { const track = $('#track'), w = track.scrollWidth / 2; track.style.setProperty('--dur', Math.max(20, Math.round(w / 55)) + 's'); }
+function fillTicker() {
+  $$('#track [data-tk]').forEach(el => { const k = el.dataset.tk; el.innerHTML = tkText(k); el.classList.toggle('ld', !tkLoaded(k)); });
+  if (!tkSized && ['krw', 'rush', 'thb', 'status'].every(tkLoaded)) { tkSized = true; sizeTicker(); }   // once the real text is in, set the scroll speed for its real width
+}
+function renderTicker() {
+  if (tkBuilt) { fillTicker(); return; }   // after the first build only the text changes, so the motion never jumps or disappears
+  tkBuilt = true;
+  const sep = '<span class="tk"><span class="sep">|</span></span>', R = (k, pre, post) => `<span class="tk">${pre}<b data-tk="${k}"></b>${post}</span>`;
+  const one = [R('krw', '🇰🇷 ', ''), R('rush', '🇰🇷 ', ' ⚡'), R('thb', '🇹🇭 ', ''), '<span class="tk"><span data-tk="status"></span></span>'].join(sep) + sep;
+  const track = $('#track'); track.innerHTML = one; fillTicker();
+  const reps = Math.max(1, Math.ceil((innerWidth + 50) / Math.max(track.scrollWidth, 1)));
+  track.innerHTML = one.repeat(reps * 2); fillTicker();
+  sizeTicker();
+}
+function syncTK() {
+  if (LIVE.rates) { TK.krw = parseFloat(LIVE.rates.krw); TK.rush = parseFloat(LIVE.rates.rushrate); TK.thb = parseFloat(LIVE.rates.thb); }
+  if (STATUS) TK.status = STATUS;
+  renderTicker();
+}
+async function getJSON(url, ms = 8000) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  try {
+    const r = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), {signal: c.signal, cache: 'no-store'});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } catch (e) { throw new Error(e.name === 'AbortError' ? 'timed out' : e.message); }
+  finally { clearTimeout(t); }
+}
+async function prefetchLive() {   // page load + every minute: fills the ticker for all three services
+  if (!LIVE_ON()) {
+    Object.assign(TK, {krw: SERVICES.KRBT.fallbackRate, rush: SERVICES.KRBTR.fallbackRate, thb: SERVICES.THBT.fallbackRate, status: SERVICES.KRBT.fallbackStatus}); renderTicker(); return;
+  }
+  const prev = {...TK}, wasLive = TK.krw > 0;
+  try {
+    const [r, st] = await Promise.allSettled([CFG.RATES_URL ? getJSON(CFG.RATES_URL) : null, CFG.STATUS_URL ? getJSON(CFG.STATUS_URL) : null]);
+    if (r.status === 'fulfilled' && r.value) {
+      TK.krw = parseFloat(r.value.krw); TK.rush = parseFloat(r.value.rushrate); TK.thb = parseFloat(r.value.thb); TK.fail = false;
+      if (r.value.status) TK.status = String(r.value.status);
+    }
+    if (st.status === 'fulfilled' && st.value && st.value.status) TK.status = String(st.value.status);
+    if (TK.status) STATUS = TK.status;
+  } catch (e) { if (!(TK.krw > 0)) TK.fail = true; }
+  renderTicker();
+  if (wasLive && TK.krw > 0) $$('#track [data-tk]').forEach(el => flash(el, prev[el.dataset.tk] !== TK[el.dataset.tk]));   // every refresh is visible; changed values glow amber
+}
+async function loadLive() {
+  const [r, st] = await Promise.allSettled([CFG.RATES_URL ? getJSON(CFG.RATES_URL) : null, CFG.STATUS_URL ? getJSON(CFG.STATUS_URL) : null]);
+  if (CFG.RATES_URL) {
+    if (r.status !== 'fulfilled') throw r.reason;
+    LIVE.rates = r.value;
+    const v = parseFloat(LIVE.rates && LIVE.rates[S.liveKey]);
+    if (!(v > 0)) throw new Error('rate unavailable');
+    RATE = v; RATE_LIVE = true; LAST_UPDATED = fmtPHT(new Date());
+    if (LIVE.rates.status) { STATUS = String(LIVE.rates.status); syncTK(); }
+  }
+  if (st.status === 'fulfilled' && st.value && st.value.status) { STATUS = String(st.value.status); syncTK(); }
+}
+async function syncRate() {
+  if (!S) return;
+  if (!LIVE_ON()) { RS.state = 'demo'; renderQuote(); return; }
+  RS.state = 'loading'; renderQuote();
+  try { await loadLive(); RS.state = 'ok'; } catch (e) { RS.state = 'err'; RS.msg = e.message; }
+  renderQuote();
+}
+async function quietRefresh() {
+  if (S && !locked && LIVE_ON() && !document.hidden) {
+    const prevRate = RATE, prevTotal = validAmt() && rateReady() ? calc().total : null;
+    try {
+      await loadLive(); RS.state = 'ok'; renderQuote();
+      const chg = prevRate !== RATE;   // a new rate means a new amount to pay
+      ['#qRate', '#qBig', '#mTot', '#lu'].forEach(sel => flash($(sel), sel === '#lu' ? false : chg));
+    } catch (e) {}
+  }
+}
+
+function setService(code) {
+  S = SERVICES[code];
+  RATE = S.fallbackRate; RATE_LIVE = false; if (!STATUS) STATUS = S.fallbackStatus;
+  document.title = S.title + ' – Hanul Services';
+}
+function calc() {
+  const conv = r2(toPHP(D.amount)), feePhp = r2(toPHP(S.fee)), base = r2(toPHP(D.amount + S.fee));
+  return {conv, feePhp, base, total: base};
+}
+const validAmt = () => Number.isInteger(D.amount) && D.amount > 0;
+const mark = (sel, val) => $$(sel + ' [data-v]').forEach(b => { const on = b.dataset.v === val; b.classList.toggle('sel', on); b.setAttribute('aria-checked', on); });
+
+/* =====================  1. SERVICE & 2. AMOUNT  ===================== */
+function renderServices() {
+  const short = {KRBT: '🇰🇷 KRBT', KRBTR: '⚡ KRBTR', THBT: '🇹🇭 THBT'};
+  $('#svc').innerHTML = SERVICE_ORDER.map(c => `<button type="button" role="radio" aria-checked="false" data-v="${c}">${short[c]}</button>`).join('');
+  $$('#svc [data-v]').forEach(b => b.onclick = () => selectService(b.dataset.v));
+}
+const rushHref = () => { const u = new URL(location.href); u.searchParams.set('service', 'KRBTR'); u.hash = ''; return u.toString(); };
+function renderAmtExtra() {
+  $('#amtLbl').textContent = `Amount to Transfer in ${S.cur}`;
+  $('#amount').placeholder = 'e.g. ' + (S.cur === 'KRW' ? '100000' : '1000');
+  $('#amtExtra').innerHTML =
+    (S.tagline ? `<div class="note ok"><b>${esc(S.tagline)}</b></div>` : '') +
+    (S.depositorNote ? `<div class="note warn">Need the <b>Depositor Name / 입금지명 / 입금 정부 이름</b> to generate Korean bank details? <a href="${esc(CFG.CONTACT_URL)}" target="_blank" rel="noopener">Contact us</a> <b>first</b> before you proceed.</div>` : '') +
+    `<details><summary>${esc(S.promoHTML ? S.timelineSummary.replace(/^View /, 'View promo, ') : S.timelineSummary)}</summary><div class="in">${S.promoHTML ? '<div class="note" style="margin:0 0 10px">' + S.promoHTML + '</div>' : ''}${S.timelineHTML}</div></details>`;
+}
+async function selectService(code) {
+  if (locked) return;
+  Object.assign(D, {bankQR: []});
+  setService(code); mark('#svc', code); $('#svcDesc').textContent = S.pick.label.replace(/^\S+\s/, '') + ' · ' + S.pick.sub.split(' · ').slice(1).join(' · '); clearErr('svc');
+  $('#amount').disabled = false;
+  renderAmtExtra(); renderReceiver(); $('#safetyBody').innerHTML = S.safetyHTML;
+  renderQuote();
+  await syncRate();
+}
+$('#amount').addEventListener('input', () => {
+  const raw = $('#amount').value.replace(/[,\s]/g, '');
+  D.amount = /^\d+$/.test(raw) ? Number(raw) : 0;
+  clearErr('amount'); renderQuote();
+});
+
+/* =====================  QUOTE CARD  ===================== */
+function renderQuote() {
+  const q = $('#qbody');
+  if (!S) { q.innerHTML = '<p class="hint" style="margin:0">Choose a service and enter your amount to see your live quote.</p>'; $('#mTot').textContent = '—'; return; }
+  const ok = validAmt() && rateReady(), c = ok ? calc() : null;
+  const dash = '—';
+  let h = `<div class="kv"><span>Service</span><span>${esc(S.title.replace(' Request', ''))}</span></div>
+    <div class="kv"><span>Transfer amount</span><span>${validAmt() ? num(D.amount) + ' ' + S.cur : dash}</span></div>
+    <div class="kv"><span>Exchange rate</span><span id="qRate">${rateReady() && RS.state !== 'loading' ? esc(S.rateText(RATE)) : dash}</span></div>`;
+  if (S.fee) h += `<div class="kv"><span>Converted amount</span><span>${c ? money(c.conv) + ' PHP' : dash}</span></div>
+    <div class="kv"><span>Service fee</span><span>${num(S.fee)} ${S.cur}${c ? ' (' + money(c.feePhp) + ' PHP)' : ''}</span></div>`;
+  else h += `<div class="kv"><span>Service fee</span><span>FREE</span></div>`;
+  h += `<div class="tot"><b>Amount to pay</b><span class="big" id="qBig">${c ? 'PHP ' + money(c.total) : dash}</span></div>`;
+  if (RS.state === 'loading') h += `<div class="rs">Getting today's current live rate…</div>`;
+  else if (RS.state === 'err') h += `<div class="rs bad">⚠️ We couldn't load today's live rate (${esc(RS.msg)}). <button type="button" class="btn o sm" id="rsRetry" style="margin-top:6px">Retry ↻</button></div>`;
+  else if (RS.state === 'ok') h += `<div class="rs" style="text-align:right"><span class="livedot"></span><span id="lu">Last Updated: ${esc(LAST_UPDATED)}</span></div>`;
+  else if (RS.state === 'demo') h += `<div class="rs" style="color:#b45309">Preview mode: sample rate shown. Set CFG.RATES_URL to use your live Google Sheet rate.</div>`;
+  h += `<div class="rs" style="text-align:justify">Your rate is locked when you click Submit. You'll then have <b>90 seconds</b> to go to the Payment page and choose a payment method and <b>3 minutes</b> to pay and upload your proof. (*additional payment fee to be added when QR PH or Wise/Remitly is selected)</div>`;
+  q.innerHTML = h;
+  const rb = $('#rsRetry'); if (rb) rb.onclick = syncRate;
+  $('#mTot').textContent = c ? 'PHP ' + money(c.total) : '—';
+}
+
+/* =====================  FILE FIELD  ===================== */
+function mountFiles(box, arr, {max, pdf = false, label}, onChange) {
+  box.innerHTML = `<label class="drop">📎 ${esc(label)}<input type="file" accept="${pdf ? 'image/jpeg,image/png,application/pdf' : 'image/jpeg,image/png'}" ${max > 1 ? 'multiple' : ''}></label><div class="pv"></div>`;
+  const inp = box.querySelector('input'), pv = box.querySelector('.pv');
+  const okType = f => /^image\/(jpeg|png)$/.test(f.type) || (pdf && isPdf(f));
+  const draw = () => {
+    pv.innerHTML = '';
+    arr.forEach((f, i) => {
+      const d = document.createElement('div'); d.className = 'it';
+      d.innerHTML = (isPdf(f) ? '<div class="pdf">PDF</div>' : `<img src="${URL.createObjectURL(f)}" alt="">`) + '<button type="button" aria-label="Remove">×</button>';
+      d.querySelector('button').onclick = () => { arr.splice(i, 1); draw(); onChange && onChange(); }; pv.appendChild(d);
+    });
+  };
+  inp.onchange = () => {
+    for (const f of inp.files) if (okType(f)) { if (max === 1) arr.length = 0; if (arr.length < max) arr.push(f); }
+    inp.value = ''; draw(); onChange && onChange();
+  };
+  draw();
+}
+
+/* =====================  3. RECEIVER  ===================== */
+const useQR = () => !!($('#useQR') && $('#useQR').checked);
+const nameRequired = () => S.code === 'KRBT' ? selType() === 'Business Bank Account' : !useQR();
+function renderReceiver() {
+  const b = $('#recvBody');
+  if (!S.structured) {
+    b.innerHTML = `<div class="f" data-f="bankText"><label for="bankText">Receiver's Bank Details</label>
+      <textarea id="bankText" placeholder="${esc(S.bankTextPh)}"></textarea>
+      <small>Please write the <b>Bank Name</b> and <b>Account Number</b> clearly (account name is optional). We copy exactly what you paste to keep your 5-minute processing window.</small><div class="err" data-e="bankText"></div></div>`;
+    $('#bankText').addEventListener('input', () => { clearErr('bankText'); updateGate(); });
+    return;
+  }
+  b.innerHTML = `
+    <div class="f" data-f="type"><label>${S.typeAsk}</label><select id="bt"><option value="">Select account type…</option>${S.bankTypes.map(t => `<option>${esc(t)}</option>`).join('')}</select><div class="err" data-e="type"></div></div>
+    <div class="f"><label class="chk"><input type="checkbox" id="useQR"><span>I only have a <b>${esc(S.qrName)}</b>${S.otherMaxAmount ? ` <small>(${S.cur} ${num(S.otherMaxAmount)} and below only)</small>` : ''}</span></label></div>
+    <div id="manualBox">
+      <div class="f" data-f="accNo"><label for="accNo">Bank Account Number</label><input type="text" id="accNo" inputmode="numeric" autocomplete="off" placeholder="${S.acctMin ? S.acctMin + '–' + S.acctMax + ' digits' : 'Digits and dashes only'}"><div class="err" data-e="accNo"></div></div>
+      <div class="f" data-f="accNo2"><label for="accNo2">Retype Account Number</label><input type="text" id="accNo2" inputmode="numeric" autocomplete="off"><div class="err" data-e="accNo2"></div></div>
+      <div class="f" data-f="bank"><label for="bankSel">Bank</label><div id="suggest"></div><select id="bankSel"><option value="">Select bank…</option>${S.banks.map(x => `<option>${esc(x)}</option>`).join('')}</select><div class="err" data-e="bank"></div></div>
+    </div>
+    <div id="qrBox" class="hide"><div class="f" data-f="qr"><label>Upload the ${esc(S.qrName)} image (JPG/JPEG/PNG only)</label><div id="qrFiles"></div><div class="err" data-e="qr"></div></div></div>
+    <div class="f" data-f="accName"><label for="accName" id="nameLbl"></label><div class="hint" id="nameHint"></div><input type="text" id="accName" autocomplete="off"><div class="err" data-e="accName"></div></div>`;
+  $('#bt').onchange = () => { clearErr('type'); updateNameLbl(); updateGate(); };
+  mountFiles($('#qrFiles'), D.bankQR, {max: S.qrMax, pdf: S.qrPdf, label: 'Upload ' + S.qrName}, () => { clearErr('qr'); updateGate(); });
+  $('#useQR').onchange = () => {
+    if ($('#useQR').checked && S.otherMaxAmount && D.amount > S.otherMaxAmount) {
+      $('#useQR').checked = false; showErr('type', S.otherBlocked.replace(/<[^>]+>/g, '')); return;
+    }
+    $('#manualBox').classList.toggle('hide', useQR()); $('#qrBox').classList.toggle('hide', !useQR()); updateNameLbl(); updateGate();
+  };
+  $('#accNo').addEventListener('input', () => { clearErr('accNo'); suggestBanks(); updateGate(); });
+  ['accNo2', 'accName'].forEach(id => $('#' + id).addEventListener('input', () => { clearErr(id); updateGate(); }));
+  $('#accName').addEventListener('input', e => capWords(e.target));   // "suphisara p" -> "Suphisara P" (English letters only, Korean/Thai untouched)
+  $('#bankSel').onchange = () => { clearErr('bank'); suggestBanks(); updateGate(); };
+  updateNameLbl();
+}
+const selType = () => ($('#bt') && $('#bt').value) || '';
+function updateNameLbl() {
+  const l = $('#nameLbl'); if (!l) return;
+  const req = S.code === 'KRBT' ? selType() === 'Business Bank Account' : !useQR();
+  l.innerHTML = 'Bank Account Name' + (req ? '' : ' <small>(optional)</small>');
+  $('#nameHint').textContent = S.code === 'KRBT' ? "Must match the receiver's exact legal name." : 'Please provide the complete name of the account holder in English.';
+}
+function suggestBanks() {
+  if (!S.detect) return;
+  const c = detectBanks($('#accNo').value, S.banks), box = $('#suggest');
+  if (!c.length || c.includes($('#bankSel').value)) { box.innerHTML = ''; return; }   // nothing to suggest, or a suggested bank is already selected
+  box.innerHTML = `<div class="hint" style="margin-bottom:6px">Based on your account number, the bank may be one of these. Please double-check:</div><div class="chips">${c.map(b => `<button type="button" class="chip" data-b="${esc(b)}">${esc(b)}</button>`).join('')}</div>`;
+  box.querySelectorAll('.chip').forEach(x => x.onclick = () => { $('#bankSel').value = x.dataset.b; clearErr('bank'); suggestBanks(); updateGate(); applyLocks(); });
+}
+const highlightChip = () => $$('#suggest .chip').forEach(x => x.classList.toggle('sel', x.dataset.b === $('#bankSel').value));
+
+/* ---------- email domain suggestions ---------- */
+const EMAIL_HOSTS = ['gmail.com', 'yahoo.com', 'naver.com', 'daum.net', 'hotmail.com', 'outlook.com', 'icloud.com', 'kakao.com'];
+function suggestEmail() {
+  const v = $('#cEmail').value, i = v.indexOf('@'), box = $('#emailSug');
+  if (i < 1) { box.innerHTML = ''; return; }
+  const typed = v.slice(i + 1).toLowerCase(), list = EMAIL_HOSTS.filter(h => h.startsWith(typed) && h !== typed).slice(0, 5);
+  box.innerHTML = list.map(h => `<button type="button" class="chip" data-h="${h}">@${h}</button>`).join('');
+  box.querySelectorAll('.chip').forEach(b => {
+    b.onmousedown = e => e.preventDefault();
+    b.onclick = () => { $('#cEmail').value = v.slice(0, i) + '@' + b.dataset.h; box.innerHTML = ''; clearErr('cEmail'); updateGate(); $('#cEmail').focus({preventScroll: true}); };
+  });
+}
+
+/* =====================  VALIDATION  ===================== */
+function readForm() {
+  D.name = $('#cName').value.trim(); D.email = $('#cEmail').value.trim().toLowerCase(); D.promo = $('#cPromo').value.trim(); D.agreed = $('#agree').checked;
+  if (S.structured) {
+    D.bankType = selType(); D.useQR = useQR();
+    D.accNo = ($('#accNo').value || '').trim(); D.accNo2 = ($('#accNo2').value || '').trim();
+    D.bank = D.useQR ? 'Other' : $('#bankSel').value; D.accName = $('#accName').value.trim();
+  } else D.bankText = $('#bankText').value.trim();
+}
+function errors() {
+  readForm(); const e = [], add = (id, msg) => e.push({id, msg});
+  if (!S) { add('svc', 'Please choose a service.'); return e; }
+  if (!validAmt()) add('amount', `Enter a valid amount in whole ${S.cur}.`);
+  if (S.structured) {
+    if (!D.bankType) add('type', 'Please choose the account type.');
+    if (D.useQR) {
+      if (S.otherMaxAmount && D.amount > S.otherMaxAmount) add('type', S.otherBlocked.replace(/<[^>]+>/g, ''));
+      if (!D.bankQR.length) add('qr', 'Please upload the bank QR image.');
+    } else {
+      if (!D.accNo) add('accNo', 'Account number is required.');
+      else if (!/^[0-9-]+$/.test(D.accNo)) add('accNo', 'Digits and "-" only.');
+      else if (S.acctMin && (D.accNo.length < S.acctMin || D.accNo.length > S.acctMax)) add('accNo', `Account number must be ${S.acctMin}–${S.acctMax} characters.`);
+      if (D.accNo && D.accNo2 !== D.accNo) add('accNo2', 'Numbers do not match, please check again.');
+      if (!D.bank) add('bank', 'Please select the bank.');
+    }
+    if (nameRequired() && !D.accName) add('accName', 'Account name is required.');
+  } else if (!/\d{5,}/.test(D.bankText.replace(/[-\s]/g, ''))) add('bankText', 'Please include the bank name and the bank account number.');
+  if (!D.name) add('cName', "Please enter the client's name.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(D.email)) add('cEmail', 'Please enter a valid email.');
+  if (!D.agreed) add('agree', 'Please read and agree to continue.');
+  return e;
+}
+const fld = id => document.querySelector(`[data-f="${id}"]`);
+function showErr(id, msg) { const f = fld(id), e = document.querySelector(`[data-e="${id}"]`); if (f) f.classList.add('bad'); if (e) e.textContent = msg; }
+function clearErr(id) { const f = fld(id), e = document.querySelector(`[data-e="${id}"]`); if (f) f.classList.remove('bad'); if (e) e.textContent = ''; }
+function updateGate() {}
+['cName', 'cEmail', 'cPromo'].forEach(id => $('#' + id).addEventListener('input', () => { if (id === 'cEmail') { const p = $('#cEmail').selectionStart; $('#cEmail').value = $('#cEmail').value.toLowerCase(); try { $('#cEmail').setSelectionRange(p, p); } catch (e) {} suggestEmail(); } clearErr(id); updateGate(); }));
+$('#agree').addEventListener('change', () => { clearErr('agree'); updateGate(); });
+
+/* =====================  STEP LOCKING  ===================== */
+let started = 0;   // highest step the client has started
+function capWords(el) {
+  const v = el.value; if (/[^\x00-\x7F]/.test(v)) return;
+  const nv = v.replace(/(^|\s)([a-z])/g, (m, a, b) => a + b.toUpperCase());
+  if (nv !== v) { const p = el.selectionStart; el.value = nv; try { el.setSelectionRange(p, p); } catch (e) {} }
+}
+const ERRMAP = {bt: 'type', accNo: 'accNo', accNo2: 'accNo2', bankSel: 'bank', accName: 'accName', bankText: 'bankText', cName: 'cName', cEmail: 'cEmail', agree: 'agree'};
+function applyLocks() {   // steps before the one in progress are disabled, except required fields that are still blank/invalid
+  if (!S || !proceeded) return;
+  const bad = new Set(errors().map(e => e.id));
+  $$('#stage2 .sec').forEach(sec => {
+    if (!(Number(sec.dataset.step) < started)) return;
+    sec.querySelectorAll('input,select,textarea,button').forEach(el => {
+      const id = ERRMAP[el.id] || (el.closest('#suggest') ? 'bank' : el.closest('#emailSug') ? 'cEmail' : el.closest('#qrFiles') ? 'qr' : null);
+      el.disabled = !(id && bad.has(id));
+    });
+    sec.querySelectorAll('.drop').forEach(d => d.classList.toggle('dis', d.querySelector('input').disabled));
+  });
+}
+function noteStart(e) {
+  const sec = e.target.closest && e.target.closest('#stage2 .sec'); if (!sec) return;
+  const n = Number(sec.dataset.step); if (n > started) { started = n; applyLocks(); }
+}
+$('#stage2').addEventListener('pointerdown', noteStart, true);
+$('#stage2').addEventListener('focusin', noteStart);
+$('#stage2').addEventListener('focusout', () => setTimeout(applyLocks, 0));
+$('#stage2').addEventListener('change', () => setTimeout(applyLocks, 0));
+
+/* =====================  PROCEED  ===================== */
+async function goProceed() {
+  if (locked) return;
+  clearErr('svc'); clearErr('amount');
+  if (!S) { showErr('svc', 'Please choose a service.'); fld('svc').scrollIntoView({behavior: 'smooth', block: 'center'}); return; }
+  if (!validAmt()) { showErr('amount', `Enter a valid amount in whole ${S.cur}.`); fld('amount').scrollIntoView({behavior: 'smooth', block: 'center'}); $('#amount').focus({preventScroll: true}); return; }
+  if (LIVE_ON()) { try { await loadLive(); RS.state = 'ok'; } catch (e) { RS.state = 'err'; RS.msg = e.message; } renderQuote(); if (!RATE_LIVE) return; }   // silent refresh: no loading message
+  proceeded = true; started = 3; $$('#svc [data-v]').forEach(b => b.disabled = true); $('#amount').disabled = true; $('#stage2').hidden = false; $('#submitrow').hidden = false; $('#dockBtn').textContent = 'Submit ›'; $('#quote').classList.remove('open');
+  $('#go').classList.add('hide');
+  renderQuote();
+  $('#s-recv').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+$('#go').onclick = goProceed;
+$('#dockBtn').onclick = () => proceeded ? submitForm() : goProceed();
+$('#qh').onclick = e => { if (!e.target.closest('#dockBtn')) $('#quote').classList.toggle('open'); };
+
+function tickTimerText() {}
+const timerEl = {classList: {add() {}, remove() {}}};
+
+/* =====================  SUBMIT  ===================== */
+function fileToB64(file) {
+  return new Promise((res, rej) => {
+    if (isPdf(file)) {
+      const fr = new FileReader();
+      fr.onload = () => res({name: file.name, type: 'application/pdf', data: String(fr.result).split(',')[1]});
+      fr.onerror = rej; fr.readAsDataURL(file); return;
+    }
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const s = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      res({name: file.name.replace(/\.[^.]+$/, '') + '.jpg', type: 'image/jpeg', data: c.toDataURL('image/jpeg', 0.85).split(',')[1]});
+    };
+    im.onerror = rej; im.src = url;
+  });
+}
+async function submitForm() {
+  if (busy || expired) return;
+  const list = errors();
+  $$('.f.bad').forEach(f => f.classList.remove('bad')); $$('.err').forEach(e => e.textContent = '');
+  if (list.length) {
+    list.forEach(x => showErr(x.id, x.msg)); $('#formErr').textContent = 'Please complete the highlighted fields.';
+    const f = fld(list[0].id); if (f) f.scrollIntoView({behavior: 'smooth', block: 'center'}); return;
+  }
+  $('#formErr').textContent = '';
+  if (!rateReady()) { $('#formErr').textContent = 'Live rate is not loaded. Please reload the page.'; return; }
+  openReview();
+}
+const mmss = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+const nl2br = t => esc(t).replace(/\n/g, '<br>');
+const thumbsHTML = a => '<div class="pv" style="margin:0">' + a.map(f => isPdf(f) ? '<div class="pdf">PDF</div>' : `<div class="it"><img src="${URL.createObjectURL(f)}" alt=""></div>`).join('') + '</div>';
+function openReview() {   // review pop-up shown before anything is sent
+  const c = calc(), rows = [], R = (k, v) => rows.push(`<div class="rrow"><span>${k}</span><span>${v}</span></div>`);
+  R('Service', esc(S.title.replace(' Request', '')));
+  R('Transfer amount', `${num(D.amount)} ${S.cur}`);
+  R('Exchange rate', esc(S.rateText(RATE)));
+  R('Service fee', S.fee ? `${num(S.fee)} ${S.cur} (${money(c.feePhp)} PHP)` : 'FREE');
+  R('Total to pay', `<b style="color:var(--blue)">PHP ${money(c.total)}</b>`);
+  if (S.structured) {
+    R('Account type', esc(D.bankType));
+    if (D.useQR) R(esc(S.qrName), thumbsHTML(D.bankQR)); else { R('Bank', esc(D.bank)); R('Account number', esc(D.accNo)); }
+    R('Account name', D.accName ? esc(D.accName) : '—');
+  } else R("Receiver's bank details", nl2br(D.bankText));
+  R('Client name', esc(D.name)); R('Email', esc(D.email)); R('Referrer', D.promo ? esc(D.promo) : '—');
+  $('#rvBody').innerHTML = rows.join('');
+  $('#rvNote').innerHTML = `<div class="note warn" style="margin:0"><b>Please keep your payment link.</b><br>After you click Submit, your rate is locked and you'll get a personal payment link and QR code:<br>1. Within <b>90 seconds</b>, go to the payment page and choose a payment method.<br>2. Then you have <b>3 minutes</b> to pay and upload your proof.<br>Copy the link (or screenshot it) so you can reopen it if the page reloads.</div>`;
+  $('#rvw').style.display = 'grid';
+}
+$('#rvBack').onclick = () => { $('#rvw').style.display = 'none'; };
+$('#rvOk').onclick = () => { $('#rvw').style.display = 'none'; sendRequest(); };
+
+async function api(body) {
+  const r = await fetch(CFG.SUBMIT_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.ok === false) throw new Error(j.error || 'HTTP ' + r.status);
+  return j;
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  try { const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(t); t.focus(); t.select(); t.setSelectionRange(0, 99999); const ok = document.execCommand('copy'); t.remove(); return ok; } catch (e) { return false; }
+}
+function linkBox(link) {   // QR code + Copy link + Go to payment (no long URL on screen)
+  let qr = ''; try { qr = QR.svg(link, 220); } catch (e) {}
+  return `<div class="linkbox" id="linkArea">${qr ? `<div class="qrw">${qr}</div><div class="hint" style="text-align:center">If using another device, scan to open your payment link for convenience.</div>` : ''}
+    <div class="btnrow"><button class="btn o" type="button" id="cpy">Copy link</button><a class="btn p" id="opn" href="${esc(link)}" target="_blank" rel="noopener">Go to payment ›</a></div>
+    <div class="hint" id="cpyMsg" style="margin-top:8px;min-height:18px;text-align:center"></div>
+    <input type="text" id="lnk" readonly value="${esc(link)}" onclick="this.select()" style="display:none;font-size:13px;margin-top:6px"></div>`;
+}
+function wireCopy(link) {
+  const b = $('#cpy'); if (!b) return;
+  b.onclick = async () => {
+    const ok = await copyText(link);
+    $('#cpyMsg').textContent = ok ? '✓ Link copied. Keep it somewhere safe.' : 'Copy this link manually:';
+    if (!ok) { const i = $('#lnk'); i.style.display = 'block'; i.select(); }
+  };
+}
+async function sendRequest() {
+  if (busy) return;
+  busy = true;
+  const c = calc();
+  const fields = {action: 'create', service: S.code, serviceName: S.title, submittedAt: new Date().toISOString(),
+    currency: S.cur, amount: D.amount, exchangeRate: RATE, rateText: S.rateText(RATE), rateStatus: STATUS,
+    convertedPHP: c.conv, serviceFee: S.fee, serviceFeePHP: c.feePhp, totalPaidPHP: c.total,
+    bankAccountType: D.bankType || '', bankName: D.bank || '',
+    bankAccountNumber: (D.useQR ? '' : D.accNo) || '', bankAccountName: D.accName || '', bankDetails: D.bankText || '',
+    clientName: D.name, email: D.email, promoCode: D.promo || '', agreedToSafetyGuidelines: 'yes', elapsedSec: Math.round((Date.now() - PAGE_T0) / 1000)};
+  const steps = ['🔐 Securing your details…', '📨 Creating your request…', '✨ Almost there…'];
+  $('#ovl').style.display = 'grid'; $('#pt').textContent = 'Submitting your request…'; $('#pbar').style.width = '8%';
+  let k = 0;
+  const iv = setInterval(() => { $('#pt').textContent = steps[k]; $('#pbar').style.width = Math.round((k + 1) / steps.length * 92) + '%'; k = Math.min(k + 1, steps.length - 1); }, 1100);
+  let res = {};
+  const work = (async () => {
+    if (CFG.SUBMIT_URL) res = await api({...fields, bankQRFiles: await Promise.all((D.useQR ? D.bankQR : []).map(fileToB64))});
+    else { console.log('DEMO MODE – nothing sent. Payload:', fields); res = {reference: 'HS' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + S.code + '-XX', link: 'https://example.com/pay/?t=demo', amountPHP: c.total, pickSeconds: 90, lockSeconds: 180}; }
+  })();
+  try {
+    await Promise.all([work, sleep(4600)]);
+    clearInterval(iv); $('#pt').textContent = '✅ Done!'; $('#pbar').style.width = '100%'; await sleep(700);
+  } catch (e) {
+    clearInterval(iv); $('#ovl').style.display = 'none'; busy = false;
+    $('#formErr').textContent = `Sorry, we couldn't send your request (${e.message}). Please try again.`; return;
+  }
+  window.__submitted = true; $('#ovl').style.display = 'none'; $('#quote').style.display = 'none';
+  const link = res.link || '', pickMs = (res.pickSeconds || 90) * 1000, pickEnd = Date.now() + pickMs;
+  // the whole form is replaced by the confirmation (receiver details are no longer on screen)
+  $('#page').innerHTML = `<section class="sec done"><h2>Request Submitted</h2>
+    <div class="ref">Request No. ${esc(res.reference)}</div>
+    <div class="exact" style="margin-top:14px"><small class="hint">Amount to pay</small><div class="big">PHP ${money(res.amountPHP || c.total)}</div></div>
+    <div class="note ok" id="pickNote" style="text-align:center">⏱ Go to the payment page and choose your payment method within <b id="pk">${mmss(Math.round(pickMs / 1000))}</b>. Then you'll have <b>${esc(Math.round((res.lockSeconds || 180) / 60))} minutes</b> to pay and upload your proof.</div>
+    ${link ? linkBox(link) : '<div class="note warn" style="text-align:left">Your request was saved, but the payment link is not set up yet. Please contact us with your Request No.</div>'}
+    <div class="note warn" id="keepNote" style="text-align:left;margin-top:14px"><b>Please keep this link.</b><br>Copy it now or take a screenshot. If your page reloads or crashes, reopen the same link to continue. We won't email it to you.</div>
+    <div style="margin-top:18px"><button class="btn o" type="button" onclick="location.reload()">New request ›</button></div></section>`;
+  wireCopy(link);
+  const pk = setInterval(() => {
+    const left = Math.max(0, Math.round((pickEnd - Date.now()) / 1000)), el = $('#pk'); if (!el) return clearInterval(pk);
+    el.textContent = mmss(left);
+    if (left <= 0) { clearInterval(pk); $('#pickNote').className = 'note warn'; $('#pickNote').style.textAlign = 'center'; $('#pickNote').innerHTML = '⏱ This payment link has expired. Please make a new request.'; ['#linkArea', '#keepNote'].forEach(q => { const x = $(q); if (x) x.style.display = 'none'; }); }
+  }, 500);
+  window.scrollTo({top: 0, behavior: 'smooth'}); confetti();
+}
+$('#submit').onclick = submitForm;
+function confetti() {
+  const cv = $('#cf'), x = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+  const P = Array.from({length: 110}, () => ({x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .5, s: 5 + Math.random() * 6, v: 2 + Math.random() * 4, a: Math.random() * 6, c: `hsl(${Math.random() * 360},85%,60%)`}));
+  let f = 0; (function draw() {
+    x.clearRect(0, 0, cv.width, cv.height);
+    P.forEach(p => { p.y += p.v; p.x += Math.sin(p.a += .05) * 1.5; x.fillStyle = p.c; x.fillRect(p.x, p.y, p.s, p.s * .6); });
+    if (++f < 220) requestAnimationFrame(draw); else x.clearRect(0, 0, cv.width, cv.height);
+  })();
+}
+
+/* =====================  RUN  ===================== */
+(function main() {
+  $('#ntw').style.display = 'flex'; $('#ntOk').onclick = $('#ntX').onclick = () => { $('#ntw').style.display = 'none'; };
+  renderTicker(); prefetchLive(); if (LIVE_ON()) setInterval(prefetchLive, 60000);
+  renderServices(); renderQuote();
+  refreshId = setInterval(quietRefresh, 60000);
+  const preset = (qs.get('service') || '').toUpperCase();   // optional deep link: ?service=krbtr
+  if (SERVICES[preset]) selectService(preset);
+})();
+</script>
+</body>
+</html>
